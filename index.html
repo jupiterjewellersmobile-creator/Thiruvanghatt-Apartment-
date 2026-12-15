@@ -5,17 +5,28 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
 <style>
 :root{--p:#0f766e;--bg:#f3f6f6;--c:#fff;--t:#0d1a1a;--m:#3f4f4f;--r:#c0392b;--g:#1e8449}
-*{box-sizing:border-box}body{margin:0;font:600 16px system-ui,sans-serif;background:var(--bg);color:var(--t);padding-bottom:20px}
+*{box-sizing:border-box}body{margin:0;font:600 16px system-ui,sans-serif;background:var(--bg);color:var(--t);padding-bottom:80px}
 header{background:var(--p);color:#fff;padding:14px;padding-top:calc(14px + env(safe-area-inset-top));font-weight:700;display:flex;justify-content:space-between;align-items:center}
 main{padding:12px;max-width:720px;margin:auto}.card{background:var(--c);border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:0 1px 3px #0001}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.st{background:var(--c);border-radius:12px;padding:10px}.st b{display:block;font-size:18px}.st span{color:var(--m);font-size:12px}
-input,select,textarea{font-weight:600}b{font-weight:800}
-.mb{background:none;border:0;color:#fff;font-size:26px;padding:0 8px 0 0}
-aside{position:fixed;top:0;bottom:0;left:0;width:250px;background:#fff;transform:translateX(-105%);transition:.2s;z-index:7;padding-top:calc(70px + env(safe-area-inset-top));box-shadow:2px 0 12px #0004}aside.on{transform:none}
-aside a{display:block;padding:16px 18px;font-weight:800;font-size:17px;border-bottom:1px solid #e5eaea}aside a.on{background:#d9f0ee;color:var(--p)}
-.bk{display:none;position:fixed;inset:0;background:#0006;z-index:6}.bk.on{display:block}
-.edge{position:fixed;left:0;top:45%;z-index:5;background:var(--p);color:#fff;border:0;border-radius:0 12px 12px 0;padding:16px 9px;font-size:18px;box-shadow:1px 1px 6px #0004}
-.eye{position:absolute;right:12px;top:10px;font-size:20px}
+
+:root{--t:#071a1a;--m:#2d3d3d}
+body{font:700 16px system-ui,sans-serif;color:var(--t);background:#eef3f3}
+header{position:sticky;top:0;z-index:6;height:calc(58px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 14px 0;background:linear-gradient(135deg,#0f766e,#115e59);font-size:17px;font-weight:800;letter-spacing:.3px}
+main{max-width:none;margin:0 0 0 72px;padding:14px 12px}
+aside{position:fixed;top:calc(58px + env(safe-area-inset-top));bottom:0;left:0;width:72px;background:#fff;z-index:5;box-shadow:2px 0 8px #0002;overflow:auto}
+aside a{display:block;text-align:center;padding:12px 2px;font-size:11px;font-weight:800;line-height:1.2;color:#2b3b3b;border-bottom:1px solid #e8eeee;word-break:break-word}
+aside a .i{display:block;font-size:26px;margin-bottom:3px}aside a.on{background:#d9f0ee;color:#0f766e;border-left:4px solid #0f766e}
+.card{border-radius:16px;padding:14px;box-shadow:0 2px 6px #0001}
+.st{border-radius:14px;padding:12px;border-left:5px solid #0f766e;box-shadow:0 2px 6px #0001}.st b{font-size:24px;margin-top:4px;color:#0b2b2b}.st span{font-size:13px;font-weight:700;color:#2d3d3d}
+.grid .st:nth-child(2),.grid .st:nth-child(5){border-color:#1e8449}.grid .st:nth-child(3),.grid .st:nth-child(7){border-color:#e67e22}.grid .st:nth-child(4){border-color:#2471a3}.grid .st:nth-child(6){border-color:#c0392b}
+.b{padding:13px 20px;font-size:15px;font-weight:800;border-radius:12px;margin:6px 6px 0 0}.b.s{padding:9px 13px;font-size:13px;border-radius:9px}
+input,select,textarea{font-size:17px;font-weight:700;padding:14px;border:2px solid #9db5b5;border-radius:12px;margin:4px 0 12px;color:var(--t)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:#0f766e}
+label{font-size:14px;font-weight:800;color:#2d3d3d}
+.row{padding:11px 0}.mut{color:#3d4d52;font-size:13px;font-weight:700}
+.box{border-radius:20px 20px 0 0;padding:18px}.box h3{margin:0 0 10px;font-size:20px}
+.eye{position:absolute;right:14px;top:14px;font-size:22px}
 </style></head><body>
 <div id="m"></div><div id="app"></div>
 <script>
@@ -63,7 +74,7 @@ if(!v.title)throw new Error('Title required');if(!v.room_id)v.room_id=null;v.pho
 function finish(id){const m=S.mnt.find(x=>x.id==id);form(t('mnt'),[['cost',t('cost')+' ₹','number','']],async v=>{
 await sb.from('maintenance').update({status:'done',cost:v.cost}).eq('id',id);if(v.cost>0)await sb.from('expenses').insert({category:'Repairs',amount:v.cost,descr:m.title,by_user:S.me.name});await log('Completed: '+m.title)})}
 async function del(tb,id){if(!confirm('Delete?'))return;const{error}=await sb.from(tb).delete().eq('id',id);if(error)alert(error.message);await log('Deleted from '+tb);load()}
-async function clearAct(){if(!confirm('Clear all activity?'))return;const{error}=await sb.from('activity').delete().neq('id','00000000-0000-0000-0000-000000000000');if(error)alert(error.message);load()}
+async function clearAct(){if(!confirm('Clear all activity?'))return;const{data,error}=await sb.from('activity').delete().neq('id','00000000-0000-0000-0000-000000000000').select();if(error)return alert(error.message);if(!data.length&&S.act.length)return alert('Delete permission missing. Run the delete SQL in Supabase once.');S.act=[];load()}
 async function toggleU(id,a){await sb.from('profiles').update({active:a}).eq('id',id);load()}
 
 function rangeMonths(){const n=S.rp=='1'?1:S.rp=='3'?3:12,[y,m]=S.rm.split('-').map(Number),o=[];for(let i=0;i<n;i++){const d=new Date(y,m-1+i,1);o.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'))}return o}
@@ -85,9 +96,9 @@ else if(S.tab=='exp'){h=mSel()+`<button class=b onclick=expForm()>+ ${t('add')}<
 else if(S.tab=='mnt'){h=`<button class=b onclick=mntForm()>+ ${t('add')}</button>`+S.mnt.map(m=>`<div class=card><b>${esc(m.title)}</b> <span class="${m.status=='done'?'grn':'red'}">${m.status}</span><div class=mut>${rn(m.room_id)} · ${esc(m.assigned)} · ${esc(m.notes)}${m.cost?' · '+inr(m.cost):''}</div>${m.photo?`<button class="b s g" onclick="doc('${m.photo}')">📷</button>`:''}${m.status!='done'?`<button class="b s" onclick="finish('${m.id}')">✓</button>`:''}${owner()?`<button class="b s d" onclick="del('maintenance','${m.id}')">✕</button>`:''}</div>`).join('')}
 else if(S.tab=='rep'&&owner()){const R=report();h=`<div class=card><select onchange="S.rp=this.value;render()">${[['1','Monthly'],['3','Quarterly'],['12','Yearly']].map(o=>`<option value=${o[0]} ${S.rp==o[0]?'selected':''}>${o[1]}</option>`).join('')}</select><input type=month value="${S.rm}" onchange="S.rm=this.value;render()"><div class=row><span>${t('col')}</span><b>${inr(R.got)}</b></div><div class=row><span>${t('pen')}</span><b class=red>${inr(R.pend)}</b></div><div class=row><span>${t('expn')}</span><b>${inr(R.e)}</b></div><div class=row><span>${t('net')}</span><b>${inr(R.got-R.e)}</b></div><button class=b onclick=csv()>${t('exp2')}</button><button class=b onclick=printRep()>${t('pr')}</button></div><div class=card><b>${t('rr')}</b><table>${R.rows.map(x=>`<tr><td>Room ${x.r.no}</td><td>${esc(x.r.head)}</td><td>${inr(x.inc)}</td></tr>`).join('')}</table></div><div class=card><table>${R.byM.map(x=>`<tr><td>${x[0]}</td><td>${inr(x[1])}</td><td>${inr(x[2])}</td><td class="${x[1]-x[2]<0?'red':'grn'}">${inr(x[1]-x[2])}</td></tr>`).join('')}</table></div>`}
 else{h=`<div class=card><label>Language / ഭാഷ</label><select onchange="S.lang=this.value;localStorage.lang=this.value;render()"><option value=en ${S.lang=='en'?'selected':''}>English</option><option value=ml ${S.lang=='ml'?'selected':''}>മലയാളം</option></select><button class="b g" onclick="sb.auth.signOut().then(()=>location.reload())">${t('out')} (${esc(S.me.name)})</button></div>`+(owner()?`<div class=card><b>${t('users')}</b>${S.users.filter(u=>u.id!=S.me.id).map(u=>`<div class=row><span>${esc(u.name)} <span class=mut>${u.role}</span></span><button class="b s ${u.active?'d':''}" onclick="toggleU('${u.id}',${!u.active})">${u.active?'Disable':'Enable'}</button></div>`).join('')}</div><div class=card><b>${t('act')}</b> <button class="b s d" onclick=clearAct()>${t('clr')}</button>${S.act.map(a=>`<div class=row><span>${esc(a.action)}<br><span class=mut>${esc(a.who)} · ${new Date(a.at).toLocaleString()}</span></span></div>`).join('')}</div>`:'')}
-$('#app').innerHTML=`<header><span><button class=mb onclick="S.menu=1;render()">☰</button>THIRUVANGATT APARTMENT</span><span>${S.me.role=='owner'?'Owner':'Manager'}</span></header><button class=edge onclick="S.menu=1;render()">▶</button><main>${h}</main><div class="bk ${S.menu?'on':''}" onclick="S.menu=0;render()"></div><aside class="${S.menu?'on':''}">${tabs.map(x=>`<a class="${S.tab==x[0]?'on':''}" onclick="S.tab='${x[0]}';S.menu=0;render();scrollTo(0,0)">${x[1]}</a>`).join('')}</aside>`}
+$('#app').innerHTML=`<header><span>🏢 THIRUVANGATT APARTMENT</span><span>${S.me.role=='owner'?'Owner':'Manager'}</span></header><main>${h}</main><aside>${tabs.map(x=>`<a class="${S.tab==x[0]?'on':''}" onclick="S.tab='${x[0]}';render();scrollTo(0,0)"><span class=i>${x[1].split(' ')[0]}</span>${x[1].split(' ').slice(1).join(' ')}</a>`).join('')}</aside>`}
 
-function loginUI(msg){$('#app').innerHTML=`<header>THIRUVANGATT APARTMENT</header><main><div class=card><h3>${t('login')}</h3><label>${t('user')}</label><input id=e type=text autocapitalize=none autocomplete=username><label>${t('pw')}</label><div style="position:relative"><input id=p type=password autocomplete=current-password><span class=eye onclick="const i=$('#p');i.type=i.type=='password'?'text':'password'">👁</span></div><button class=b onclick=doLogin()>${t('login')}</button><p class=red>${msg||''}</p><select onchange="S.lang=this.value;localStorage.lang=this.value;loginUI()"><option value=en>English</option><option value=ml ${S.lang=='ml'?'selected':''}>മലയാളം</option></select></div></main>`}
+function loginUI(msg){$('#app').innerHTML=`<header>THIRUVANGATT APARTMENT</header><main style="margin:0"><div class=card><div style="text-align:center;font-size:54px">🏢</div><h2 style="text-align:center;margin:4px 0 16px">THIRUVANGATT<br>APARTMENT</h2><label>${t('user')}</label><input id=e type=text autocapitalize=none autocomplete=username><label>${t('pw')}</label><div style="position:relative"><input id=p type=password autocomplete=current-password><span class=eye onclick="const i=$('#p');i.type=i.type=='password'?'text':'password'">👁</span></div><button class=b onclick=doLogin()>${t('login')}</button><p class=red>${msg||''}</p><select onchange="S.lang=this.value;localStorage.lang=this.value;loginUI()"><option value=en>English</option><option value=ml ${S.lang=='ml'?'selected':''}>മലയാളം</option></select></div></main>`}
 async function doLogin(){let u=$('#e').value.trim(),pw=$('#p').value;if(!u.includes('@')){u=u.toLowerCase()+'@thiruvangatt.app';pw=pw+'#Thiru2026'}const{error}=await sb.auth.signInWithPassword({email:u,password:pw});if(error)return loginUI(error.message);start()}
 async function start(){const{data:{session}}=await sb.auth.getSession();if(!session)return loginUI();
 const{data:p}=await sb.from('profiles').select('*').eq('id',session.user.id).single();if(!p||!p.active){await sb.auth.signOut();return loginUI('Access disabled / അനുമതിയില്ല')}
