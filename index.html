@@ -4,29 +4,40 @@
 <meta name="theme-color" content="#0f766e"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Thiruvangatt"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
 <style>
-:root{--p:#0f766e;--bg:#f3f6f6;--c:#fff;--t:#0d1a1a;--m:#3f4f4f;--r:#c0392b;--g:#1e8449}
-*{box-sizing:border-box}body{margin:0;font:600 16px system-ui,sans-serif;background:var(--bg);color:var(--t);padding-bottom:80px}
-header{background:var(--p);color:#fff;padding:14px;padding-top:calc(14px + env(safe-area-inset-top));font-weight:700;display:flex;justify-content:space-between;align-items:center}
-main{padding:12px;max-width:720px;margin:auto}.card{background:var(--c);border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:0 1px 3px #0001}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.st{background:var(--c);border-radius:12px;padding:10px}.st b{display:block;font-size:18px}.st span{color:var(--m);font-size:12px}
-
-:root{--t:#071a1a;--m:#2d3d3d}
-body{font:700 16px system-ui,sans-serif;color:var(--t);background:#eef3f3}
-header{position:sticky;top:0;z-index:6;height:calc(58px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 14px 0;background:linear-gradient(135deg,#0f766e,#115e59);font-size:17px;font-weight:800;letter-spacing:.3px}
-main{max-width:none;margin:0 0 0 72px;padding:14px 12px}
-aside{position:fixed;top:calc(58px + env(safe-area-inset-top));bottom:0;left:0;width:72px;background:#fff;z-index:5;box-shadow:2px 0 8px #0002;overflow:auto}
-aside a{display:block;text-align:center;padding:12px 2px;font-size:11px;font-weight:800;line-height:1.2;color:#2b3b3b;border-bottom:1px solid #e8eeee;word-break:break-word}
-aside a .i{display:block;font-size:26px;margin-bottom:3px}aside a.on{background:#d9f0ee;color:#0f766e;border-left:4px solid #0f766e}
-.card{border-radius:16px;padding:14px;box-shadow:0 2px 6px #0001}
-.st{border-radius:14px;padding:12px;border-left:5px solid #0f766e;box-shadow:0 2px 6px #0001}.st b{font-size:24px;margin-top:4px;color:#0b2b2b}.st span{font-size:13px;font-weight:700;color:#2d3d3d}
-.grid .st:nth-child(2),.grid .st:nth-child(5){border-color:#1e8449}.grid .st:nth-child(3),.grid .st:nth-child(7){border-color:#e67e22}.grid .st:nth-child(4){border-color:#2471a3}.grid .st:nth-child(6){border-color:#c0392b}
-.b{padding:13px 20px;font-size:15px;font-weight:800;border-radius:12px;margin:6px 6px 0 0}.b.s{padding:9px 13px;font-size:13px;border-radius:9px}
-input,select,textarea{font-size:17px;font-weight:700;padding:14px;border:2px solid #9db5b5;border-radius:12px;margin:4px 0 12px;color:var(--t)}
-input:focus,select:focus,textarea:focus{outline:0;border-color:#0f766e}
-label{font-size:14px;font-weight:800;color:#2d3d3d}
-.row{padding:11px 0}.mut{color:#3d4d52;font-size:13px;font-weight:700}
-.box{border-radius:20px 20px 0 0;padding:18px}.box h3{margin:0 0 10px;font-size:20px}
+:root{--p:#0f766e;--d:#0b3d3a;--t:#0b1d1d;--m:#3a4b4b;--r:#c0392b;--g:#1e8449;--bg:#f1f5f4}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:700 16px/1.35 system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--t);overflow-x:hidden;padding-bottom:90px}
+header{position:sticky;top:0;z-index:6;height:calc(56px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 14px 0;background:var(--d);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;font-size:16px}
+header span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header span:last-child{background:#14b8a6;border-radius:20px;padding:4px 12px;font-size:13px}
+main{margin:0 0 0 76px;padding:14px 12px;min-width:0}
+aside{position:fixed;top:calc(56px + env(safe-area-inset-top));bottom:0;left:0;width:76px;background:var(--d);z-index:5;overflow-y:auto;padding:8px 5px calc(8px + env(safe-area-inset-bottom))}
+aside a{display:block;text-align:center;padding:10px 2px;margin-bottom:6px;border-radius:14px;font-size:10.5px;font-weight:800;line-height:1.2;color:#b7dcd8;word-break:break-word}
+aside a .i{display:block;font-size:24px;margin-bottom:3px}aside a.on{background:#14b8a6;color:#fff}
+.card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 2px 6px #0001}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{grid-template-columns:1fr 1fr 1fr}
+.st{background:#fff;border-radius:14px;padding:10px;border-left:5px solid var(--p);box-shadow:0 2px 6px #0001;min-width:0}
+.st span{display:block;font-size:12px;color:var(--m)}.st b{display:block;font-size:26px;margin-top:2px}
+.hero{background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;border-radius:22px;padding:16px;margin-bottom:12px;box-shadow:0 6px 16px #0f766e55}
+.hero .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}
+.hero input{width:auto;max-width:150px;margin:0;padding:8px 10px;font-size:14px;background:#ffffff33;border:0;color:#fff;border-radius:10px}
+.big{font-size:36px;font-weight:900;margin-top:6px}.sub{font-size:13px}
+.bar{height:10px;background:#ffffff44;border-radius:9px;margin:10px 0 12px;overflow:hidden}.bar i{display:block;height:100%;background:#fde68a}
+.hr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.hr div{background:#ffffff28;border-radius:12px;padding:8px;min-width:0}.hr span{display:block;font-size:11px}.hr b{font-size:14px}
+.qa{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px}
+.qa button{background:#fff;border:0;border-radius:16px;padding:14px 4px;font-size:28px;box-shadow:0 2px 6px #0001;min-width:0}.qa span{display:block;font-size:12px;font-weight:800;color:var(--t);margin-top:4px}
+.b{background:var(--p);color:#fff;border:0;border-radius:12px;padding:13px 18px;font:800 15px system-ui;margin:6px 6px 0 0}
+.b.g{background:#e3e9e9;color:var(--t)}.b.d{background:var(--r)}.b.s{padding:9px 12px;font-size:13px;border-radius:9px;margin:4px 4px 0 0}
+input,select,textarea{display:block;width:100%;max-width:100%;padding:13px;border:2px solid #9db5b5;border-radius:12px;font:700 17px system-ui;margin:4px 0 12px;background:#fff;color:var(--t)}
+textarea{min-height:80px}input[type=file]{padding:10px;font-size:14px}input:focus,select:focus,textarea:focus{outline:0;border-color:var(--p)}
+label{display:block;font-size:14px;font-weight:800;color:var(--m)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 0;border-bottom:1px solid #e3eaea;flex-wrap:wrap}.row>span{min-width:0}
+.mut{color:#44555a;font-size:13px;font-weight:700}.red{color:var(--r)}.grn{color:var(--g)}
 .eye{position:absolute;right:14px;top:14px;font-size:22px}
+#m{display:none;position:fixed;inset:0;background:#0008;align-items:flex-end;justify-content:center;z-index:9}
+.box{background:#fff;width:100%;max-width:720px;max-height:92vh;overflow:auto;padding:18px 18px calc(18px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0}.box h3{margin:0 0 12px;font-size:20px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 5px;border-bottom:1px solid #e3eaea;text-align:left}
+main>input[type=month]{margin-bottom:12px}
 </style></head><body>
 <div id="m"></div><div id="app"></div>
 <script>
@@ -89,7 +100,11 @@ const mSel=()=>`<input type=month value="${S.month}" onchange="S.month=this.valu
 function render(){if(!S.me)return;const occ=S.rooms.filter(r=>r.status=='occupied'),tabs=[['home','🏠 '+t('home')],['rooms','🚪 '+t('rooms')],['rent','💰 '+t('rent')],['exp','🧾 '+t('exp')],['mnt','🔧 '+t('mnt')]].concat(owner()?[['rep','📊 '+t('rep')]]:[]).concat([['more','⚙️ '+t('more')]]);let h='';
 if(S.tab=='home'){const mp=S.pay.filter(p=>p.month==S.month),me=S.exp.filter(e=>(e.spent_on||'').slice(0,7)==S.month),col=sum(mp),pen=occ.reduce((s,r)=>s+pendFor(r,S.month),0),ex=occ.reduce((s,r)=>s+Number(r.rent||0),0),ex2=sum(me);
 const al=occ.filter(r=>pendFor(r,S.month)>0).map(r=>`<div class="row red"><span>Room ${r.no} ${esc(r.head)}</span><b>${inr(pendFor(r,S.month))}</b></div>`).join('')+S.mnt.filter(m=>m.status!='done').map(m=>`<div class=row><span>🔧 ${esc(m.title)} (${rn(m.room_id)})</span></div>`).join('');
-h=mSel()+`<div class=grid>${[[t('tot'),S.rooms.length],[t('occ'),occ.length],[t('vac'),S.rooms.length-occ.length],[t('ex'),inr(ex)],[t('col'),inr(col)],[t('pen'),inr(pen)],[t('expn'),inr(ex2)],[t('net'),inr(col-ex2)]].map(x=>`<div class=st><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div><div class=card style="margin-top:10px"><b>🔔 ${t('alerts')}</b>${al||'<div class=mut>—</div>'}</div>`+(owner()?`<div class=card><b>${t('rec')}</b> <button class="b s d" onclick=clearAct()>${t('clr')}</button>${S.act.slice(0,8).map(a=>`<div class=row><span>${esc(a.action)}<br><span class=mut>${esc(a.who)} · ${new Date(a.at).toLocaleString()}</span></span></div>`).join('')}</div>`:'')}
+const pc=ex?Math.min(100,Math.round(col/ex*100)):0;
+h=`<div class=hero><div class=top><span>${t('col')}</span>${mSel()}</div><div class=big>${inr(col)}</div><div class=sub>/ ${inr(ex)} ${t('ex')} · ${pc}%</div><div class=bar><i style="width:${pc}%"></i></div><div class=hr><div><span>${t('pen')}</span><b>${inr(pen)}</b></div><div><span>${t('expn')}</span><b>${inr(ex2)}</b></div><div><span>${t('net')}</span><b>${inr(col-ex2)}</b></div></div></div>
+<div class=qa><button onclick="payForm()">💰<span>${t('pay')}</span></button><button onclick=expForm()>🧾<span>${t('exp')}</span></button><button onclick=mntForm()>🔧<span>${t('mnt')}</span></button></div>
+<div class="grid g3">${[['🏢',t('tot'),S.rooms.length],['✅',t('occ'),occ.length],['🚪',t('vac'),S.rooms.length-occ.length]].map(x=>`<div class=st><span>${x[0]} ${x[1]}</span><b>${x[2]}</b></div>`).join('')}</div>
+<div class=card style="margin-top:12px"><b>🔔 ${t('alerts')}</b>${al||'<div class=mut>—</div>'}</div>`+(owner()?`<div class=card><b>🕘 ${t('rec')}</b> <button class="b s d" onclick=clearAct()>${t('clr')}</button>${S.act.slice(0,8).map(a=>`<div class=row><span>${esc(a.action)}<br><span class=mut>${esc(a.who)} · ${new Date(a.at).toLocaleString()}</span></span></div>`).join('')}</div>`:'')}
 else if(S.tab=='rooms'){const q=S.q.toLowerCase();h=`<input placeholder="${t('search')}" value="${esc(S.q)}" oninput="S.q=this.value;render();this.focus()">`+S.rooms.filter(r=>!q||('room '+r.no+' '+(r.head||'')+' '+(r.phone||'')+' '+(r.members||'')).toLowerCase().includes(q)).map(r=>`<div class=card onclick="editRoom('${r.id}')"><div class=row style="border:0"><b>Room ${r.no} · ${esc(r.head)||'—'}</b><span class="${r.status=='occupied'?'grn':'mut'}">${r.status=='occupied'?t('occ'):t('vac')}</span></div><div class=mut>${esc(r.phone)} · ${t('cnt')}: ${r.count??'-'} · ${inr(r.rent)}</div>${r.id_doc?`<button class="b s g" onclick="event.stopPropagation();doc('${r.id_doc}')">${t('idd')}</button>`:''}${r.agr_doc?`<button class="b s g" onclick="event.stopPropagation();doc('${r.agr_doc}')">${t('agr')}</button>`:''}</div>`).join('')+(owner()?`<button class=b onclick=addRoom()>+ ${t('addroom')}</button>`:'')}
 else if(S.tab=='rent'){h=mSel()+`<button class=b onclick="payForm()">+ ${t('pay')}</button><div class=card>${occ.map(r=>{const p=pendFor(r,S.month);return`<div class=row><span>Room ${r.no} ${esc(r.head)}<br><span class=mut>${t('paid')} ${inr(paidFor(r.id,S.month))} / ${inr(r.rent)}</span></span><span>${p>0?`<b class=red>${inr(p)}</b> <button class="b s" onclick="payForm('${r.id}')">₹</button>`:'<b class=grn>✓</b>'}</span></div>`}).join('')}</div><div class=card>${S.pay.filter(p=>p.month==S.month).map(p=>`<div class=row><span>${rn(p.room_id)} · ${inr(p.amount)}<br><span class=mut>${p.paid_on} · ${esc(p.method)}</span></span><span><button class="b s g" onclick="receipt('${p.id}')">PDF</button>${owner()?`<button class="b s d" onclick="del('payments','${p.id}')">✕</button>`:''}</span></div>`).join('')||'<div class=mut>—</div>'}</div>`}
 else if(S.tab=='exp'){h=mSel()+`<button class=b onclick=expForm()>+ ${t('add')}</button><div class=card>${S.exp.filter(e=>(e.spent_on||'').slice(0,7)==S.month).map(e=>`<div class=row><span>${e.category} · ${inr(e.amount)}<br><span class=mut>${e.spent_on} ${esc(e.descr)}</span></span><span>${e.receipt?`<button class="b s g" onclick="doc('${e.receipt}')">📎</button>`:''}${owner()?`<button class="b s d" onclick="del('expenses','${e.id}')">✕</button>`:''}</span></div>`).join('')||'<div class=mut>—</div>'}</div>`}
